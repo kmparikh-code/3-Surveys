@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Hub - HubSpot Email Style</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo svg {
+            max-width: 400px;
+            height: auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #00477a;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 3px solid #007749;
+            margin-bottom: 30px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            color: #222326;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background: #e0e0e0;
+        }
+        
+        .tab.active {
+            background: #007749;
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .survey-card {
+            background: linear-gradient(135deg, #007749 0%, #005a38 100%);
+            padding: 30px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,119,73,0.3);
+        }
+        
+        .survey-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+        
+        .survey-card p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            opacity: 0.95;
+        }
+        
+        .survey-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: white;
+            color: #007749;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .survey-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #007749;
+        }
+        
+        .section-header h4 {
+            color: #00477a;
+            font-size: 20px;
+            margin-left: 10px;
+        }
+        
+        .section-icon {
+            font-size: 24px;
+        }
+        
+        /* HubSpot-style email preview */
+        .email-preview {
+            background: white;
+            border: 1px solid #d5d9dd;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .email-preview:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        
+        .email-header {
+            background: #f5f8fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #d5d9dd;
+        }
+        
+        .email-meta {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .email-from {
+            display: flex;
+            align-items: center;
+            flex: 1;
+        }
+        
+        .email-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #007749;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 14px;
+            margin-right: 10px;
+        }
+        
+        .email-sender {
+            font-weight: 600;
+            color: #33475b;
+            font-size: 14px;
+        }
+        
+        .email-timing {
+            color: #7c98b6;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+        
+        .email-subject {
+            font-size: 16px;
+            font-weight: 600;
+            color: #33475b;
+            margin-bottom: 5px;
+        }
+        
+        .email-preview-text {
+            font-size: 13px;
+            color: #7c98b6;
+            font-style: italic;
+        }
+        
+        .email-body {
+            padding: 20px;
+            background: white;
+        }
+        
+        .email-body p {
+            color: #33475b;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+        
+        .email-body ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .email-body li {
+            color: #33475b;
+            margin-bottom: 8px;
+            line-height: 1.6;
+        }
+        
+        .email-cta {
+            display: inline-block;
+            padding: 10px 24px;
+            background: #ff7a59;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 600;
+            margin: 10px 0;
+        }
+        
+        .email-signature {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid #eaf0f6;
+            color: #7c98b6;
+            font-size: 14px;
+        }
+        
+        .email-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            background: #e3f2fd;
+            color: #1976d2;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .email-tag.reminder {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+        
+        .email-tag.thank-you {
+            background: #e8f5e9;
+            color: #388e3c;
+        }
+        
+        .video-script {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe6b3 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #00477a;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .video-script h5 {
+            color: #00477a;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .video-script p {
+            color: #222326;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+        
+        .integration-box {
+            background: linear-gradient(135deg, #e6f7ff 0%, #b3e0ff 100%);
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #00477a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        
+        .integration-box h5 {
+            color: #00477a;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        
+        .integration-box ul {
+            margin-left: 20px;
+        }
+        
+        .integration-box li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+            color: #222326;
+        }
+        
+        .integration-box strong {
+            color: #00477a;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <svg width="400" height="80" viewBox="0 0 1479.422 400">
+                <g>
+                    <path d="m485.637,178.511v-94.488h18.82l22.365,66.902c2.062,6.23,3.566,10.893,4.512,13.986,1.073-3.438,2.749-8.485,5.027-15.146l22.623-65.742h16.822v94.488h-12.053v-79.084l-27.457,79.084h-11.279l-27.328-80.438v80.438h-12.053Z" fill="#00477a"/>
+                    <path d="m595.61,132.492c0-15.684,4.211-27.962,12.633-36.835,8.422-8.872,19.293-13.31,32.613-13.31,8.723,0,16.586,2.085,23.59,6.252,7.004,4.168,12.343,9.98,16.017,17.435,3.674,7.455,5.511,15.91,5.511,25.362,0,9.582-1.934,18.154-5.801,25.717-3.867,7.563-9.346,13.288-16.436,17.177-7.09,3.89-14.738,5.833-22.945,5.833-8.895,0-16.844-2.148-23.848-6.445-7.004-4.296-12.311-10.161-15.92-17.596-3.609-7.434-5.414-15.297-5.414-23.59Zm12.891.193c0,11.387,3.062,20.357,9.185,26.909,6.123,6.553,13.804,9.829,23.042,9.829,9.41,0,17.155-3.309,23.235-9.926,6.08-6.616,9.12-16.006,9.12-28.166,0-7.691-1.3-14.405-3.899-20.142s-6.402-10.184-11.408-13.342-10.624-4.737-16.854-4.737c-8.852,0-16.468,3.04-22.849,9.12-6.381,6.081-9.571,16.232-9.571,30.454Z" fill="#00477a"/>
+                    <path d="m701.265,148.154l11.795-1.031c.558,4.728,1.857,8.604,3.899,11.634,2.04,3.029,5.209,5.479,9.507,7.348,4.296,1.869,9.13,2.804,14.502,2.804,4.77,0,8.979-.709,12.633-2.127,3.651-1.418,6.369-3.361,8.153-5.833,1.782-2.471,2.675-5.166,2.675-8.089,0-2.965-.86-5.553-2.578-7.767-1.72-2.213-4.556-4.07-8.508-5.575-2.536-.988-8.144-2.523-16.822-4.608-8.681-2.084-14.76-4.05-18.24-5.897-4.512-2.362-7.875-5.295-10.087-8.798-2.214-3.502-3.319-7.422-3.319-11.763,0-4.77,1.354-9.227,4.061-13.374,2.707-4.146,6.659-7.293,11.859-9.442,5.198-2.148,10.978-3.223,17.338-3.223,7.003,0,13.181,1.128,18.53,3.384s9.463,5.575,12.343,9.958c2.878,4.383,4.425,9.346,4.641,14.889l-11.988.902c-.645-5.972-2.826-10.483-6.542-13.535-3.718-3.051-9.207-4.576-16.468-4.576-7.563,0-13.074,1.386-16.532,4.157-3.46,2.771-5.188,6.113-5.188,10.022,0,3.395,1.225,6.188,3.674,8.379,2.405,2.191,8.689,4.438,18.853,6.735,10.161,2.299,17.133,4.309,20.915,6.026,5.499,2.536,9.56,5.747,12.182,9.636,2.62,3.89,3.932,8.369,3.932,13.438,0,5.027-1.44,9.765-4.318,14.212-2.88,4.447-7.016,7.906-12.407,10.377-5.394,2.471-11.463,3.706-18.208,3.706-8.552,0-15.717-1.247-21.495-3.738-5.78-2.491-10.312-6.241-13.6-11.247-3.287-5.005-5.018-10.667-5.188-16.983Z" fill="#00477a"/>
+                    <path d="m792.74,148.154l11.795-1.031c.559,4.728,1.858,8.604,3.899,11.634s5.21,5.479,9.507,7.348s9.131,2.804,14.502,2.804c4.77,0,8.98-.709,12.633-2.127s6.37-3.361,8.153-5.833c1.783-2.471,2.675-5.166,2.675-8.089,0-2.965-.859-5.553-2.578-7.767-1.719-2.213-4.555-4.07-8.508-5.575-2.535-.988-8.143-2.523-16.822-4.608-8.68-2.084-14.76-4.05-18.24-5.897-4.512-2.362-7.874-5.295-10.087-8.798-2.213-3.502-3.319-7.422-3.319-11.763,0-4.77,1.354-9.227,4.061-13.374,2.707-4.146,6.66-7.293,11.859-9.442,5.199-2.148,10.979-3.223,17.338-3.223,7.004,0,13.181,1.128,18.53,3.384s9.464,5.575,12.343,9.958,4.426,9.346,4.641,14.889l-11.988.902c-.645-5.972-2.825-10.483-6.542-13.535-3.717-3.051-9.206-4.576-16.468-4.576-7.562,0-13.073,1.386-16.532,4.157s-5.188,6.113-5.188,10.022c0,3.395,1.225,6.188,3.674,8.379,2.406,2.191,8.69,4.438,18.853,6.735,10.162,2.299,17.134,4.309,20.915,6.026,5.5,2.536,9.561,5.747,12.182,9.636,2.621,3.89,3.932,8.369,3.932,13.438,0,5.027-1.439,9.765-4.318,14.212s-7.015,7.906-12.407,10.377-11.462,3.706-18.208,3.706c-8.551,0-15.716-1.247-21.495-3.738s-10.312-6.241-13.6-11.247c-3.287-5.005-5.017-10.667-5.188-16.983Z" fill="#00477a"/>
+                    <path d="m915.087,178.511v-40.025l-36.416-54.463h15.211l18.627,28.488c3.438,5.328,6.639,10.657,9.604,15.984,2.836-4.94,6.273-10.506,10.312-16.693l18.305-27.779h14.566l-37.705,54.463v40.025h-12.504Z" fill="#00477a"/>
+                    <path d="m1085.082,145.382l12.504,3.158c-2.621,10.271-7.337,18.102-14.147,23.493-6.811,5.393-15.136,8.089-24.976,8.089-10.184,0-18.466-2.072-24.847-6.22-6.381-4.146-11.236-10.151-14.566-18.015s-4.995-16.307-4.995-25.33c0-9.839,1.88-18.423,5.64-25.749,3.76-7.325,9.109-12.891,16.049-16.693s14.577-5.704,22.913-5.704c9.453,0,17.402,2.407,23.848,7.219,6.445,4.812,10.936,11.58,13.471,20.303l-12.311,2.9c-2.191-6.874-5.371-11.881-9.539-15.018-4.168-3.136-9.41-4.705-15.727-4.705-7.262,0-13.331,1.74-18.208,5.221s-8.304,8.153-10.28,14.019-2.965,11.914-2.965,18.144c0,8.035,1.171,15.05,3.513,21.044s5.983,10.474,10.925,13.438,10.291,4.447,16.049,4.447c7.004,0,12.934-2.02,17.789-6.059,4.855-4.038,8.143-10.032,9.861-17.982Z" fill="#00477a"/>
+                    <path d="m1116.617,178.511v-94.488h41.895c8.421,0,14.824.849,19.207,2.546,4.383,1.698,7.884,4.695,10.506,8.991,2.62,4.297,3.932,9.046,3.932,14.244,0,6.703-2.171,12.354-6.51,16.951-4.341,4.599-11.044,7.52-20.109,8.766,3.308,1.59,5.821,3.158,7.541,4.705,3.651,3.352,7.11,7.541,10.377,12.568l16.436,25.717h-15.727l-12.504-19.658c-3.653-5.672-6.661-10.012-9.023-13.02-2.364-3.007-4.479-5.113-6.349-6.316-1.869-1.202-3.771-2.04-5.704-2.514-1.418-.3-3.738-.451-6.961-.451h-14.502v41.959h-12.504Zm12.504-52.787h26.877c5.714,0,10.184-.59,13.406-1.772,3.223-1.182,5.672-3.071,7.348-5.672,1.676-2.6,2.514-5.424,2.514-8.476,0-4.469-1.623-8.143-4.866-11.021-3.245-2.878-8.369-4.318-15.372-4.318h-29.906v31.26Z" fill="#00477a"/>
+                    <path d="m1215.439,178.511v-94.488h68.32v11.15h-55.816v28.939h52.271v11.086h-52.271v32.162h58.008v11.15h-70.512Z" fill="#00477a"/>
+                    <path d="m1306.913,178.511v-94.488h68.32v11.15h-55.816v28.939h52.271v11.086h-52.271v32.162h58.008v11.15h-70.512Z" fill="#00477a"/>
+                    <path d="m1397.616,178.511v-94.488h12.504v46.857l46.922-46.857h16.951l-39.639,38.285,41.379,56.203h-16.5l-33.645-47.824-15.469,15.082v32.742h-12.504Z" fill="#00477a"/>
+                </g>
+                <g>
+                    <path d="m1355.887,274.732c58.808,0,106.482,3.849,106.482,3.849,0,0-47.674,3.849-106.482,3.849s-106.482-3.849-106.482-3.849c0,0,47.674-3.849,106.482-3.849Z" fill="#007749"/>
+                    <path d="m599.374,274.732c58.808,0,106.482,3.849,106.482,3.849,0,0-47.674,3.849-106.482,3.849s-106.482-3.849-106.482-3.849c0,0,47.674-3.849,106.482-3.849Z" fill="#007749"/>
+                    <path d="m780.199,303.917l-18.044-68.003h9.23l10.345,44.577c1.113,4.67,2.071,9.309,2.876,13.916,1.731-7.267,2.752-11.457,3.062-12.57l12.941-45.923h10.854l9.741,34.419c2.442,8.535,4.205,16.561,5.288,24.074.865-4.298,1.995-9.23,3.387-14.797l10.669-43.696h9.045l-18.647,68.003h-8.674l-14.334-51.814c-1.206-4.329-1.918-6.988-2.134-7.979-.712,3.124-1.376,5.783-1.994,7.979l-14.427,51.814h-9.185Z" fill="#007749"/>
+                    <path d="m865.585,303.917v-68.003h49.17v8.024h-40.171v20.828h37.619v7.979h-37.619v23.146h41.748v8.025h-50.747Z" fill="#007749"/>
+                    <path d="m928.705,303.917l26.115-68.003h9.695l27.832,68.003h-10.252l-7.932-20.596h-28.436l-7.468,20.596h-9.556Zm19.621-27.925h23.055l-7.098-18.833c-2.165-5.721-3.773-10.421-4.824-14.102-.866,4.36-2.087,8.69-3.664,12.988l-7.469,19.946Z" fill="#007749"/>
+                    <path d="m1006.577,303.917v-68.003h8.999v59.978h33.491v8.025h-42.49Z" fill="#007749"/>
+                    <path d="m1077.444,303.917v-59.979h-22.404v-8.024h53.901v8.024h-22.498v59.979h-8.999Z" fill="#007749"/>
+                    <path d="m1125.86,303.917v-68.003h8.999v27.925h35.347v-27.925h8.999v68.003h-8.999v-32.053h-35.347v32.053h-8.999Z" fill="#007749"/>
+                </g>
+                <g>
+                    <path d="m47.701,257.077l21.667,20.259c132.04-56.6,184.124-65.046,184.124-65.046,0,0-78.83,9.854-205.791,44.787Z" fill="#007749"/>
+                    <path d="m393.982,214.528l-179.454,179.454c-8.024,8.024-21.032,8.024-29.056,0l-76.391-76.391c.401-.247.812-.493,1.212-.74,4.788-2.928,9.73-5.846,14.826-8.744,30.063-17.056,65.572-33.217,107.286-46.564,13.121-4.192,24.833-8.24,35.303-12.144,99.426-37.06,85.35-60.999,72.044-72.044-2.774-2.301-5.507-4.038-7.182-5.23-.791-.555-1.346-.997-1.541-1.305-4.593-7.213,5.558-15.073,23.128-21.309.945-.329,1.901-.658,2.877-.986l36.947,36.947c8.024,8.024,8.024,21.032,0,29.056Z" fill="#007749"/>
+                    <path d="m350.305,141.795c-1.161.123-2.322.257-3.473.39-35.087,4.017-68.479,11.846-65.294,27.114.277,1.336.842,2.733,1.706,4.182.442.75.729,1.48.863,2.199.986,5.353-6.576,9.874-20.354,13.994-43.04,12.894-146.709,21.998-239.621,41.016-.534.113-1.079.226-1.613.339l-16.501-16.501c-8.024-8.024-8.024-21.032,0-29.056L182.318,9.172l3.154-3.154c8.024-8.024,21.032-8.024,29.056,0l135.777,135.777Z" fill="#00477a"/>
+                </g>
+            </svg>
+        </div>
+        
+        <h1>Surveys, Emails, Video Scripts, & HubSpot Integration</h1>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('transition')">Transition Check-In</button>
+            <button class="tab" onclick="showTab('planning')">Planning Priorities</button>
+            <button class="tab" onclick="showTab('csat')">CSAT/NPS Survey</button>
+        </div>
+        
+        <!-- CSAT/NPS Tab -->
+        <div id="csat" class="tab-content">
+            <div class="survey-card">
+                <h3>📊 CSAT & NPS Survey</h3>
+                <p>Annual client satisfaction and Net Promoter Score survey to measure experience and identify areas for improvement.</p>
+                <a href="https://kmparikh-code.github.io/CSAT_NPS-10.15.25/" class="survey-button" target="_blank">View Survey →</a>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">📧</span>
+                <h4>Email Sequence</h4>
+            </div>
+            
+            <!-- First Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: September (Tue/Wed, 10am-2pm)</span>
+                            <span class="email-tag">First Send</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Help us read your mind better</div>
+                    <div class="email-preview-text">Each year, we'll ask you to share feedback on how things are going...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>Each year, we'll ask you to share feedback on how things are going - just a few questions about your experience working with us.</p>
+                    <a href="#" class="email-cta">Take the survey →</a>
+                    <p><strong>Here's why your feedback helps you:</strong></p>
+                    <ul>
+                        <li><strong>Smoother sailing</strong> - your input helps us keep things running seamlessly for you.</li>
+                        <li><strong>More of what you like</strong> - when you tell us what's working, we know to keep doing it (and do more of it).</li>
+                        <li><strong>Better service</strong> - we use what you share to adjust how we work with you going forward.</li>
+                    </ul>
+                    <p>Thanks for being part of the Mossy Creek family.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- Reminder Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: 2 days later (non-responders only)</span>
+                            <span class="email-tag reminder">Reminder</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">We're listening if you have a moment</div>
+                    <div class="email-preview-text">If you haven't had a chance yet, we'd really appreciate your feedback...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>If you haven't had a chance yet, we'd really appreciate your feedback on how things have been going.</p>
+                    <p>It's just a few questions, but your honest take helps us keep improving your experience - smoother processes, more of what's working, less of what's not.</p>
+                    <a href="#" class="email-cta">Take the survey →</a>
+                    <p>Your input shapes how we serve you going forward, so it genuinely makes a difference.</p>
+                    <p>Thanks for taking the time.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">🔗</span>
+                <h4>HubSpot Integration</h4>
+            </div>
+            
+            <div class="integration-box">
+                <h5>Automated Workflows</h5>
+                <ul>
+                    <li><strong>Auto-tag:</strong> "CSAT + NPS Survey Completed"</li>
+                    <li><strong>Map responses:</strong> Overall Satisfaction, NPS Score, Confidence Level</li>
+                    <li><strong>NPS tagging:</strong> High Recommend (9-10), Neutral (7-8), Low (1-6)</li>
+                    <li><strong>URGENT tasks:</strong> Low satisfaction (≤6), Poor fee value, Low confidence in advice</li>
+                    <li><strong>Standard tasks:</strong> Low meeting value, Slow responses, Communication frequency adjustments</li>
+                    <li><strong>Auto-send Second Opinion email</strong> if conditions met</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Planning Priorities Tab -->
+        <div id="planning" class="tab-content">
+            <div class="survey-card">
+                <h3>🎯 Planning Priorities Survey</h3>
+                <p>Annual survey to understand client priorities for the year ahead, with video message from Trent.</p>
+                <a href="https://kmparikh-code.github.io/planning-priorities-landing-page/" class="survey-button" target="_blank">View Survey →</a>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">🎥</span>
+                <h4>Video Script</h4>
+            </div>
+            
+            <div class="video-script">
+                <h5>🎬 Trent's Landing Page Video (90 seconds)</h5>
+                <p>"Hey everyone, it's Trent. I just wanted to take a quick minute to ask for your help with something really important.</p>
+                <p>Every year, we take a step back and look at how life, goals, and priorities might have changed for each of our clients — because the truth is, your financial plan should keep evolving right alongside you.</p>
+                <p>Maybe something new has come up — a move, a family change, a business shift, or maybe you're just thinking differently about retirement or what freedom looks like now. Whatever it is, this short survey helps us understand what's most important to you today — so your plan stays centered on what matters most to you, not what mattered a few years ago.</p>
+                <p>It's only a few quick questions, but the insights are gold. When we sit down for your next review, we'll already know what to focus on — which means less catching up, more progress...</p>
+                <p><em>[Full script continues]</em></p>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">📧</span>
+                <h4>Email Sequence</h4>
+            </div>
+            
+            <!-- First Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: January (Tue/Wed, 10am-2pm)</span>
+                            <span class="email-tag">First Send</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">What matters most to you in 2026?</div>
+                    <div class="email-preview-text">We want to hear directly from you: what are your planning priorities...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>We want to hear directly from you: what are your planning priorities for 2026?</p>
+                    <p>Your input shapes how we prioritize your plan for the year ahead.</p>
+                    <a href="#" class="email-cta">Share your priorities here →</a>
+                    <p>You'll find a quick 5-question survey and a short message from Trent explaining how we use your input.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- Reminder Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: 2 days later (non-responders only)</span>
+                            <span class="email-tag reminder">Reminder</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">We need your input for 2026 planning</div>
+                    <div class="email-preview-text">If you haven't had a chance yet, we'd really appreciate hearing...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>If you haven't had a chance yet, we'd really appreciate hearing your planning priorities for 2026.</p>
+                    <p>It's just 5 quick questions - and your input directly shapes how we focus our work together this year.</p>
+                    <a href="#" class="email-cta">Share your priorities here →</a>
+                    <p>You'll also find a message from Trent on the page explaining how we use what you share.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- Thank You Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: Immediately after submission</span>
+                            <span class="email-tag thank-you">Auto-Response</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Thanks for sharing your priorities</div>
+                    <div class="email-preview-text">Thank you for taking the time to share your priorities with us...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>Thank you for taking the time to share your priorities with us.</p>
+                    <p>We'll use your input to make sure our next conversation focuses on what's most important to you right now.</p>
+                    <p>If anything feels urgent or you want to talk through something sooner, just reach out - we're here.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">🔗</span>
+                <h4>HubSpot Integration</h4>
+            </div>
+            
+            <div class="integration-box">
+                <h5>Automated Workflows</h5>
+                <ul>
+                    <li><strong>Auto-send thank you email</strong> immediately upon submission</li>
+                    <li><strong>Auto-tag:</strong> "Planning Priorities Survey Completed"</li>
+                    <li><strong>Map responses:</strong> Life Event, Confidence Level, Priority Area</li>
+                    <li><strong>High Priority task:</strong> If "Not confident" selected for Question 2
+                        <ul>
+                            <li>Title: "Client confidence concern — Planning Priorities"</li>
+                            <li>Priority: High</li>
+                            <li>Due: Within 2 business days</li>
+                            <li>Assigned to: Primary Advisor</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Transition Tab -->
+        <div id="transition" class="tab-content active">
+            <div class="survey-card">
+                <h3>🔄 Transition Check-In Survey</h3>
+                <p>Short survey to gather feedback on the client transition experience and identify any issues.</p>
+                <a href="https://kmparikh-code.github.io/transition-check-in/" class="survey-button" target="_blank">View Survey →</a>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">📧</span>
+                <h4>Email Sequence</h4>
+            </div>
+            
+            <!-- First Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: October (Tue/Wed, 10am-2pm)</span>
+                            <span class="email-tag">First Send</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Quick transition check-in</div>
+                    <div class="email-preview-text">We'd love your honest feedback on how the transition feels...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>We'd love your honest feedback on how the transition feels on your end.</p>
+                    <p>Could you take a minute or two to answer 5 quick questions? Your feedback helps us spot anything that still needs attention.</p>
+                    <a href="#" class="email-cta">Take the short survey →</a>
+                    <p>Thanks for helping us make sure every piece of your experience is working as expected.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- Reminder Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: 2 days later (non-responders only)</span>
+                            <span class="email-tag reminder">Reminder</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Quick transition check-in (reminder)</div>
+                    <div class="email-preview-text">If you haven't had a chance to share your feedback...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>If you haven't had a chance to share your feedback on the transition yet, we'd really appreciate a few minutes of your time. It's just 5 quick questions.</p>
+                    <a href="#" class="email-cta">Take the short survey →</a>
+                    <p>Your input helps us catch anything that needs our attention right now.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- Thank You Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: Immediately after submission</span>
+                            <span class="email-tag thank-you">Auto-Response</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Got it - thank you</div>
+                    <div class="email-preview-text">Thank you for taking the time to share your feedback...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>Thank you for taking the time to share your feedback. It genuinely helps us make sure we're not missing anything on your end.</p>
+                    <p>If you asked for a follow-up call, we'll be in touch within 2 business days.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <!-- You Said We Did Email -->
+            <div class="email-preview">
+                <div class="email-header">
+                    <div class="email-meta">
+                        <div class="email-from">
+                            <div class="email-avatar">MC</div>
+                            <span class="email-sender">Mossy Creek Wealth Team</span>
+                            <span class="email-timing">Send: 3 weeks after survey launch</span>
+                            <span class="email-tag thank-you">Follow-Up</span>
+                        </div>
+                    </div>
+                    <div class="email-subject">Your feedback in action</div>
+                    <div class="email-preview-text">Thank you again for taking a few moments to share your feedback...</div>
+                </div>
+                <div class="email-body">
+                    <p>Hi [First Name],</p>
+                    <p>Thank you again for taking a few moments to share your feedback on the transition. Your input gave us a clearer view of what matters most to you - and where we can keep improving.</p>
+                    <p><strong>Here's what you told us, and how we're using it going forward:</strong></p>
+                    <ul>
+                        <li><strong>Clear communication makes everything easier.</strong> You told us quick, consistent updates matter most — so we've tightened how and when we share progress during any account change.</li>
+                        <li><strong>Simplicity reduces stress.</strong> We've streamlined some behind-the-scenes paperwork steps to keep future administrative changes easier and faster.</li>
+                        <li><strong>Follow-through matters as much as speed.</strong> It's important you know things are handled completely, not just quickly - so we've tightened how we confirm and close out every request.</li>
+                    </ul>
+                    <p>If anything still doesn't feel quite right, just reply to this email — we'll handle it personally.</p>
+                    <p>Otherwise, keep an eye out early next year for a short "Planning Priorities" survey where we'll focus on what's next for you and your family.</p>
+                    <p>Thank you again for your trust and partnership.</p>
+                    <div class="email-signature">— The Mossy Creek Wealth Team</div>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <span class="section-icon">🔗</span>
+                <h4>HubSpot Integration</h4>
+            </div>
+            
+            <div class="integration-box">
+                <h5>Automated Workflows</h5>
+                <ul>
+                    <li><strong>Auto-send thank you email</strong> immediately upon submission</li>
+                    <li><strong>URGENT task:</strong> If confidence score is 4 or 5 on Question 3
+                        <ul>
+                            <li>Title: "URGENT: Client confidence issue — Transition Check-In"</li>
+                            <li>Priority: URGENT</li>
+                            <li>Due: Same day (or next morning if after hours)</li>
+                            <li>Assigned to: Trent directly</li>
+                        </ul>
+                    </li>
+                    <li><strong>Standard task:</strong> If callback requested OR scores 4-5 on Q1, Q2, or Q4
+                        <ul>
+                            <li>Title: "Client requested follow-up — Transition Check-In"</li>
+                            <li>Priority: High</li>
+                            <li>Due: Next business day</li>
+                            <li>Assigned to: Primary Advisor or CSA</li>
+                        </ul>
+                    </li>
+                    <li><strong>Follow-up email:</strong> Send "Your feedback in action" 3 weeks after survey launch to all completers</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showTab(tabName) {
+            // Hide all tabs
+            const tabs = document.querySelectorAll('.tab-content');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
+
